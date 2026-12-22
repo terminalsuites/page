@@ -1634,28 +1634,6 @@
             outline-offset: 3px;
         }
 
-        .hero-mobile-cta {
-            display: none;
-            padding: 1rem 3rem;
-            background: #283b4f;
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-family: 'Houschka Rounded', 'Bebas Neue', 'Montserrat', sans-serif;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(40,59,79,0.4);
-        }
-
-        .hero-mobile-cta:hover {
-            background: #1e2a3a;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(40,59,79,0.6);
-        }
-
         /* Animaciones */
         @keyframes fadeInUp {
             from {
@@ -1812,35 +1790,56 @@
                 flex-shrink: 0;
             }
 
+            /* El formulario de reserva tambien en el celular. Antes aca
+               estaba oculto y el boton bajaba al formulario de contacto:
+               en noviembre el celular hizo 53 visitas y 1 sola reserva
+               empezada, contra 56 y 10 en la computadora. Va en dos filas
+               de a dos para no comerse el alto del hero. */
             .hero-booking-form {
-                flex-direction: column;
-                padding: 1.5rem;
-                border-radius: 30px;
-                gap: 1rem;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                padding: 1.1rem;
+                border-radius: 26px;
+                gap: 0.7rem;
             }
 
             .hero-form-group {
                 width: 100%;
+                min-width: 0;
+            }
+
+            .hero-date-input,
+            .hero-form-group input[type="number"] {
+                min-width: 0;
+                padding: 0.75rem 0.9rem;
+                font-size: 0.85rem;
+                gap: 0.35rem;
             }
 
             .hero-submit-btn {
                 width: 100%;
                 justify-content: center;
-                padding: 1rem;
+                padding: 0.85rem 0.5rem;
+                font-size: 0.95rem;
+                letter-spacing: 0.5px;
             }
 
-            .hero-date-input {
-                min-width: unset;
+            /* El calendario se desbordaba en pantallas de 320px: la
+               columna del sabado quedaba cortada. Ahora que la reserva
+               del celular empieza aca, achicamos el encabezado. */
+            .calendar-modal-content {
+                width: 94%;
+                padding: 1.4rem 1rem;
             }
 
-            /* Ocultar formulario de reserva en móvil */
-            .hero-booking-form {
-                display: none;
+            .calendar-weekday {
+                padding: 0.35rem 0;
+                font-size: 0.72rem;
             }
 
-            /* Mostrar botón de reserva simple en móvil */
-            .hero-mobile-cta {
-                display: block !important;
+            .calendar-weekdays,
+            .calendar-days {
+                gap: 0.15rem;
             }
 
             .hero-gallery-cta {
@@ -1946,7 +1945,7 @@
             <i class="fas fa-play"></i>
         </button> 
         <div class="hero-content">
-            <!-- Formulario de reserva (visible en desktop) -->
+            <!-- Formulario de reserva (computadora y celular) -->
             <form class="hero-booking-form" id="heroBookingForm">
                 <div class="hero-form-group">
                     <label for="hero-checkin">Check-in</label>
@@ -1978,9 +1977,6 @@
                     Reservar
                 </button>
             </form>
-
-            <!-- Botón simple (visible en móvil) -->
-            <a href="#contacto" class="hero-mobile-cta">Reservar ahora</a>
 
             <!-- Atajo al carrusel de las suites -->
             <a href="#apartamentos" class="hero-gallery-cta"
