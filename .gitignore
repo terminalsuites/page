@@ -25,3 +25,6 @@ mantenimiento/Propuesta*.pdf
 # Originales de las fotos (.jpg/.png pesados). En el sitio se publican
 # solo las .webp convertidas, que si estan trackeadas.
 img/_originales/
+
+# Revisiones tecnicas internas (no publicar)
+revision-tecnica-*.md
